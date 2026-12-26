@@ -23,6 +23,7 @@
   --sal: env(safe-area-inset-left, 0px);
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
 body{
   color:#f4ecdf;font-family:var(--sans);
@@ -171,20 +172,20 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;background
 'use strict';
 /* ============================================================
    EDIT YOUR MESSAGE HERE
-   greeting    : the heading on the paper
+   greeting    : optional heading on the paper
    paragraphs  : array of paragraphs (plain text)
-   closingLine : the sign-off line
-   yourName    : the signature
+   closingLine : optional sign-off line
+   yourName    : optional signature
+   (any field you leave out is simply hidden)
    ============================================================ */
 const CONFIG = {
-  greeting: "Merry Christmas, my love",
+  
   paragraphs: [
-    "I wrote this in code because I wanted you to have something that didn't exist anywhere else. Every dot on this page was placed for you.",
-    "Thank you for the quiet things — the way you listen, the way you make an ordinary evening feel like enough, the way you stay.",
-    "I hope this year is gentle with you. I hope it gives back some of what you give so easily. And I hope I get to be there for all of it."
+    "Hii, babyy!!! This one is a gift for you, since I can't get you flowers now, I made this digital flower for you. I know kasi how much you love flowers e. Short message lang para sa pinakamamahal ko.",
+    "First of all, I hope you know, baby, how much you mean to me. Mahal na mahal kitaa. I used to think I was destined to be alone, that my past mistakes had left me undeserving. But then you came along and somehow, you changed everything. You made me believe that even a heart with so many regrets could still learn to love beautifully.",
+    "Super naa-appreciate kita, mahal ko, like everything you do. Thank you for being my light, babyy!!! Mahal na mahal na mahal kitaaa!!!"
   ],
-  closingLine: "Always,",
-  yourName: "Your Name",
+  
 };
 /* ============================================================ */
 
@@ -1019,20 +1020,40 @@ const hintEl = $('#hint'), heartHit = $('#heartHit'), paperEl = $('#paper'), pap
 let revealEls = [];
 
 function applyConfig() {
-  greetingEl.textContent = CONFIG.greeting;
+  const clean = (v) => (typeof v === 'string' ? v.trim() : '');
+  // every field is optional: missing/empty fields are hidden instead of rendered blank
+  const greeting = clean(CONFIG.greeting);
+  greetingEl.textContent = greeting;
+  greetingEl.hidden = !greeting;
+
   bodyEl.innerHTML = '';
-  const paras = Array.isArray(CONFIG.paragraphs) ? CONFIG.paragraphs : [String(CONFIG.paragraphs || '')];
+  const paras = Array.isArray(CONFIG.paragraphs) ? CONFIG.paragraphs : [CONFIG.paragraphs];
   paras.forEach((text) => {
+    const raw = text == null ? '' : String(text);
+    if (!raw.trim()) return;
     const p = document.createElement('p');
     p.className = 'rv';
-    p.textContent = text;
+    p.textContent = raw;
     bodyEl.appendChild(p);
   });
-  closingEl.textContent = CONFIG.closingLine || '';
-  yourNameEl.textContent = CONFIG.yourName || '';
-  // reveal order: greeting, paragraphs, sign block
-  const children = [greetingEl, ...bodyEl.children, yourNameEl.parentElement];
-  revealEls = children;
+
+  const closingLine = clean(CONFIG.closingLine);
+  const yourName = clean(CONFIG.yourName);
+  closingEl.textContent = closingLine;
+  yourNameEl.textContent = yourName;
+  closingEl.hidden = !closingLine;
+  yourNameEl.hidden = !yourName;
+  const signEl = yourNameEl.parentElement;
+  const hasSign = !!(closingLine || yourName);
+  signEl.hidden = !hasSign;
+  signEl.classList.toggle('rv', hasSign);
+
+  // reveal order: greeting (if present), paragraphs, sign block (if present)
+  revealEls = [
+    ...(greeting ? [greetingEl] : []),
+    ...bodyEl.children,
+    ...(hasSign ? [signEl] : []),
+  ];
   revealEls.forEach((el, i) => { el.style.transitionDelay = (i * 0.14) + 's'; });
 }
 applyConfig();
@@ -1045,7 +1066,8 @@ function sanitizeGlyphText(s) {
   }
   return out.length ? out : ' ';
 }
-const PAPER_WORDS = sanitizeGlyphText([CONFIG.greeting, ...(CONFIG.paragraphs || []), CONFIG.closingLine, CONFIG.yourName].join(' '));
+const PAPER_WORDS = sanitizeGlyphText([CONFIG.greeting, ...(CONFIG.paragraphs || []), CONFIG.closingLine, CONFIG.yourName]
+  .filter((s) => typeof s === 'string' && s.trim()).join(' '));
 const ENV_WORDS = sanitizeGlyphText("envelope.for.you sealed.with.love open.me.letter.to.you paper.words ");
 
 // ======================= layout =======================

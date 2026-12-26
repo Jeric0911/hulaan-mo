@@ -1,10 +1,11 @@
 'use strict';
 /* ============================================================
    EDIT YOUR MESSAGE HERE
-   greeting    : the heading on the paper
+   greeting    : optional heading on the paper
    paragraphs  : array of paragraphs (plain text)
-   closingLine : the sign-off line
-   yourName    : the signature
+   closingLine : optional sign-off line
+   yourName    : optional signature
+   (any field you leave out is simply hidden)
    ============================================================ */
 const CONFIG = {
   

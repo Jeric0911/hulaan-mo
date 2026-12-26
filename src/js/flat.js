@@ -145,20 +145,40 @@ const hintEl = $('#hint'), heartHit = $('#heartHit'), paperEl = $('#paper'), pap
 let revealEls = [];
 
 function applyConfig() {
-  greetingEl.textContent = CONFIG.greeting;
+  const clean = (v) => (typeof v === 'string' ? v.trim() : '');
+  // every field is optional: missing/empty fields are hidden instead of rendered blank
+  const greeting = clean(CONFIG.greeting);
+  greetingEl.textContent = greeting;
+  greetingEl.hidden = !greeting;
+
   bodyEl.innerHTML = '';
-  const paras = Array.isArray(CONFIG.paragraphs) ? CONFIG.paragraphs : [String(CONFIG.paragraphs || '')];
+  const paras = Array.isArray(CONFIG.paragraphs) ? CONFIG.paragraphs : [CONFIG.paragraphs];
   paras.forEach((text) => {
+    const raw = text == null ? '' : String(text);
+    if (!raw.trim()) return;
     const p = document.createElement('p');
     p.className = 'rv';
-    p.textContent = text;
+    p.textContent = raw;
     bodyEl.appendChild(p);
   });
-  closingEl.textContent = CONFIG.closingLine || '';
-  yourNameEl.textContent = CONFIG.yourName || '';
-  // reveal order: greeting, paragraphs, sign block
-  const children = [greetingEl, ...bodyEl.children, yourNameEl.parentElement];
-  revealEls = children;
+
+  const closingLine = clean(CONFIG.closingLine);
+  const yourName = clean(CONFIG.yourName);
+  closingEl.textContent = closingLine;
+  yourNameEl.textContent = yourName;
+  closingEl.hidden = !closingLine;
+  yourNameEl.hidden = !yourName;
+  const signEl = yourNameEl.parentElement;
+  const hasSign = !!(closingLine || yourName);
+  signEl.hidden = !hasSign;
+  signEl.classList.toggle('rv', hasSign);
+
+  // reveal order: greeting (if present), paragraphs, sign block (if present)
+  revealEls = [
+    ...(greeting ? [greetingEl] : []),
+    ...bodyEl.children,
+    ...(hasSign ? [signEl] : []),
+  ];
   revealEls.forEach((el, i) => { el.style.transitionDelay = (i * 0.14) + 's'; });
 }
 applyConfig();
@@ -171,7 +191,8 @@ function sanitizeGlyphText(s) {
   }
   return out.length ? out : ' ';
 }
-const PAPER_WORDS = sanitizeGlyphText([CONFIG.greeting, ...(CONFIG.paragraphs || []), CONFIG.closingLine, CONFIG.yourName].join(' '));
+const PAPER_WORDS = sanitizeGlyphText([CONFIG.greeting, ...(CONFIG.paragraphs || []), CONFIG.closingLine, CONFIG.yourName]
+  .filter((s) => typeof s === 'string' && s.trim()).join(' '));
 const ENV_WORDS = sanitizeGlyphText("envelope.for.you sealed.with.love open.me.letter.to.you paper.words ");
 
 // ======================= layout =======================

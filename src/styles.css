@@ -9,6 +9,7 @@
   --sal: env(safe-area-inset-left, 0px);
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
 body{
   color:#f4ecdf;font-family:var(--sans);
