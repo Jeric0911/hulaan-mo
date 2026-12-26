@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {"type":"nav","url":"file:///C:/Users/Admin/christmas-gift/index.html","w":390,"h":844,"dpr":1,"mobile":true},
+    {"type":"wait","ms":4500},
+    {"type":"eval","label":"t1","js":"JSON.stringify({t:Math.round(performance.now()),buildT:+GIFT.state.buildT.toFixed(2),heartReady:GIFT.state.heartReady,hint:GIFT.state.hintIn,bqReady:BQ.ready,n:BQ.P.n,res:performance.getEntriesByType('resource').length})"},
+    {"type":"tapSel","sel":"#heartHit"},
+    {"type":"wait","ms":5000},
+    {"type":"eval","label":"t2","js":"JSON.stringify({t:Math.round(performance.now()),phase:GIFT.state.phase,letterT:+GIFT.state.letterT.toFixed(2),btn:GIFT.state.flowerBtnReady,bqReady:BQ.ready,n:BQ.P.n})"},
+    {"type":"wait","ms":3000},
+    {"type":"eval","label":"t3","js":"JSON.stringify({t:Math.round(performance.now()),phase:GIFT.state.phase,btn:GIFT.state.flowerBtnReady,bqReady:BQ.ready,n:BQ.P.n,log:BQ.startedAt})"},
+    {"type":"tapSel","sel":"#flowerBtn"},
+    {"type":"wait","ms":300},
+    {"type":"eval","label":"t4","js":"JSON.stringify({phase:GIFT.state.phase,dT:+GIFT.state.dissolveT.toFixed(2)})"},
+    {"type":"wait","ms":6000},
+    {"type":"eval","label":"t5","js":"JSON.stringify({phase:GIFT.state.phase,bT:+GIFT.state.bouquetT.toFixed(2),replay:GIFT.state.replayIn})"},
+    {"type":"wait","ms":5000},
+    {"type":"eval","label":"t6","js":"JSON.stringify({phase:GIFT.state.phase,bT:+GIFT.state.bouquetT.toFixed(2),replay:GIFT.state.replayIn,res:performance.getEntriesByType('resource').length})"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "steps": [
+    {"type":"nav","url":"file:///C:/Users/Admin/christmas-gift/index.html","w":1440,"h":900,"dpr":1,"mobile":false},
+    {"type":"wait","ms":700},
+    {"type":"eval","js":"GIFT.finishBouquet(); 1"},
+    {"type":"wait","ms":4300},
+    {"type":"eval","label":"open","js":"JSON.stringify({phase:(GIFT.open(),GIFT.state.phase)})"},
+    {"type":"wait","ms":3500},
+    {"type":"eval","label":"letter","js":"JSON.stringify({phase:GIFT.state.phase,btn:GIFT.state.buttonReady})"},
+    {"type":"eval","js":"flowerBtn.click(); 1"},
+    {"type":"wait","ms":1400},
+    {"type":"eval","label":"flower","js":"JSON.stringify({phase:GIFT.state.phase,bT:+GIFT.state.bouquetT.toFixed(2),replay:GIFT.state.replayIn,rtab:replayBtn.tabIndex})"},
+    {"type":"eval","js":"S.bouquetT=8.6; 1"},
+    {"type":"wait","ms":120},
+    {"type":"eval","label":"shown","js":"JSON.stringify({phase:GIFT.state.phase,bT:+GIFT.state.bouquetT.toFixed(2),replay:GIFT.state.replayIn,rtab:replayBtn.tabIndex,op:getComputedStyle(replayBtn).opacity,pe:getComputedStyle(replayBtn).pointerEvents})"},
+    {"type":"clickSel","sel":"#replayBtn"},
+    {"type":"wait","ms":500},
+    {"type":"eval","label":"replayed","js":"JSON.stringify({phase:GIFT.state.phase,bT:GIFT.state.bouquetT,replay:GIFT.state.replayIn,rtab:replayBtn.tabIndex,focus:document.activeElement.tagName,tab:[heartHit.tabIndex,flowerBtn.tabIndex,scrollCue.tabIndex,replayBtn.tabIndex],cls:paperEl.className,replayCls:replayBtn.className})"}
+  ]
+}

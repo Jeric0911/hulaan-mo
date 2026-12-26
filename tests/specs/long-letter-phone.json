@@ -1,0 +1,21 @@
+{
+  "steps": [
+    {"type":"nav","url":"file:///C:/Users/Admin/christmas-gift/index.html","w":390,"h":844,"dpr":2,"mobile":true},
+    {"type":"wait","ms":700},
+    {"type":"eval","js":"GIFT.finishBouquet(); 1"},
+    {"type":"eval","label":"grow","js":"(()=>{const p=document.createElement('p');p.className='rv in';p.textContent='One more small thing before you go: thank you for the ordinary mornings, the shared playlist, and the way you laugh at your own jokes before the punchline. I would choose all of it again. '.repeat(2);document.getElementById('body').appendChild(p);GIFT.relayout();return JSON.stringify({scrollable:GIFT.state.scrollable,nat:L.naturalPh,ph:L.ph});})()"},
+    {"type":"wait","ms":3300},
+    {"type":"tapSel","sel":"#heartHit"},
+    {"type":"wait","ms":3900},
+    {"type":"eval","label":"letter","js":"JSON.stringify({phase:GIFT.state.phase,letterT:GIFT.state.letterT,scrollable:GIFT.state.scrollable,cue:GIFT.state.cue,scrollTop:paperScroll.scrollTop,scrollH:paperScroll.scrollHeight,clientH:paperScroll.clientHeight,btn:GIFT.state.flowerBtnReady})"},
+    {"type":"shot","file":"sc-01-phone-long-top.png"},
+    {"type":"touchDrag","x1":195,"y1":520,"x2":195,"y2":300,"steps":10},
+    {"type":"wait","ms":800},
+    {"type":"eval","label":"afterSwipe","js":"JSON.stringify({scrollTop:Math.round(paperScroll.scrollTop),cue:GIFT.state.cue,cls:paperEl.className})"},
+    {"type":"shot","file":"sc-02-phone-long-mid.png"},
+    {"type":"eval","js":"paperScroll.scrollTop=99999; 1"},
+    {"type":"wait","ms":400},
+    {"type":"eval","label":"bottom","js":"JSON.stringify({scrollTop:Math.round(paperScroll.scrollTop),max:paperScroll.scrollHeight-paperScroll.clientHeight,cue:GIFT.state.cue,cls:paperEl.className})"},
+    {"type":"shot","file":"sc-03-phone-long-bottom.png"}
+  ]
+}

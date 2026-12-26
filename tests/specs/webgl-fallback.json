@@ -1,0 +1,7 @@
+{
+  "steps": [
+    {"type":"nav","url":"file:///C:/Users/Admin/christmas-gift/index.html","w":900,"h":600,"dpr":1,"mobile":false},
+    {"type":"wait","ms":600},
+    {"type":"eval","label":"fatal","js":"JSON.stringify({fatalHidden:document.getElementById('fatal').hidden, text:document.getElementById('fatal').textContent, hintOpacity:getComputedStyle(document.getElementById('hint')).opacity, heartDisabled:document.getElementById('heartHit').disabled})"}
+  ]
+}
